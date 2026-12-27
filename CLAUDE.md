@@ -24,7 +24,7 @@ Run `python prova.py` after every change. `aggiorna.py` takes no options: runnin
 
 ## Rules not to break
 
-- The original game folder is read-only; the copy only gains `game/tl/<language>/` and `_traduzione/`.
+- The original game folder is read-only; the program only adds `game/tl/<language>/` and `_traduzione/` to the copy (Ren'Py itself also refreshes its caches and compiled files there).
 - Game scripts are pickles: open them only with `rpy.loads`, which never runs their code.
 - A `translate` block replaces the whole original block: it must repeat every statement (`nvl clear`, `voice`...), see `rpy.block_code`.
 - An untranslated line still gets a block with the source text, otherwise Ren'Py shows the base language.

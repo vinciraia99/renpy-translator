@@ -196,6 +196,7 @@ def check_text():
     part = traduci.protect("a {b}word{/b} here")
     assert p._check("una <x0>parola<x1> qui", part) == "una {b}parola{/b} qui"
     assert p._check("una <x1>parola<x0> qui", part) is None                            # chiuso prima di essere aperto
+    assert p._check("chiudi", traduci.protect("[[close]")) == "[[chiudi]"
     for bad in ("una <x0>parola qui", "una <x0>par[ola<x1>", "una <x0>слово<x1>", "una <x0>正常<x1>"):
         assert p._check(bad, part) is None, bad
     assert traduci.repause("Wha{w}t", "Cosa") == "Cos{w}a" and traduci.PAUSE.sub("", "Hi{w} yo{w=.5}u") == "Hi{w} you"

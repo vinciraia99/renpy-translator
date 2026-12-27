@@ -978,6 +978,8 @@ class Project:
         # Caratteri di un'altra lingua, a meno che non fossero già nel testo ("Русский" in un menu inglese)
         if FOREIGN.search(text) and (FOREIGN.search(source) is None or SOURCES[self.source] in ("Japanese", "Russian", "Chinese", "Korean")):
             return None
+        if source.endswith("]") and not text.endswith("]"):    # "[[close]": la parentesi finale si perde spesso
+            text += "]"
         # Parentesi e simboli che l'originale non ha: Ren'Py li leggerebbe come codici
         if any(c in text and c not in source for c in "{}[]^\t|"):
             return None
