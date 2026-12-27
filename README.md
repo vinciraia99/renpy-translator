@@ -8,6 +8,11 @@ Traduce i giochi fatti con **Ren'Py** usando un'AI che gira sul tuo PC. I testi 
 
 È il fratello di [WOLF RPG Translator](https://github.com/vinciraia99/wolf-rpg-translator), con cui condivide l'interfaccia e la parte che parla con l'AI.
 
+| Cartelle e correzioni | Lingua e risultato |
+| --- | --- |
+| ![Passo Cartelle](docs/1-cartelle.png) | ![Passo Lingua](docs/2-lingua.png) |
+| ![Passo Correzioni](docs/4-correzioni.png) | ![Passo Risultato](docs/5-risultato.png) |
+
 ### Come funziona
 
 - Lavora su una copia: il gioco originale non viene mai modificato.
@@ -95,6 +100,11 @@ Translates games made with **Ren'Py** using an AI that runs on your own PC. Game
 > **Built for Italian.** The program is developed and tested mainly for translating **into Italian**. English, Spanish, French and German are available as targets too, but they get less care and do not have the same corrections.
 
 It is the sibling of [WOLF RPG Translator](https://github.com/vinciraia99/wolf-rpg-translator) and shares its interface and the part that talks to the AI.
+
+| Folders and corrections | Language and result |
+| --- | --- |
+| ![Folders step](docs/1-cartelle.png) | ![Language step](docs/2-lingua.png) |
+| ![Corrections step](docs/4-correzioni.png) | ![Result step](docs/5-risultato.png) |
 
 ### How it works
 
