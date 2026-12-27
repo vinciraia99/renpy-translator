@@ -504,6 +504,9 @@ class App(tk.Tk):
             self.prep.place_forget()
             self.latest.pack(side="right")
         self.below.configure(text=T("Preparing the AI") if on else T("Translation history"))
+        if not on:                             # riempita mentre era nascosta, non è rimasta sull'ultima riga
+            self.update_idletasks()
+            self.history.see("end")
 
     def _history_moved(self, first, last):
         self.history_bar.set(first, last)
@@ -828,6 +831,8 @@ class App(tk.Tk):
         if self.history.index("end-1c") == "1.0":
             for a, b in pairs:
                 self._on_live(a, b)
+            self.update_idletasks()
+            self.history.see("end")
 
     def _on_live(self, a, b):
         h = self.history
