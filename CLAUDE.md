@@ -31,6 +31,7 @@ Run `python prova.py` after every change. `aggiorna.py` takes no options: runnin
 - The same `old` string twice in one language stops the game: strings are written once, in `_testi.rpy`.
 - Every `{tag}` and `[variable]` must come back, closed in the right order (`balanced`): a wrong one crashes the game.
 - `runtime/`, `impostazioni.json` and any game content stay out of the repository. `.env` is public on purpose: no secrets.
+- The copy must not share saves with the original (`config.save_directory` in `SETUP`), and `_engine_check` uses a temporary `--savedir`: the original would otherwise start in a language it does not have.
 
 ## Lessons learned
 

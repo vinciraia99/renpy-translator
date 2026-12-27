@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import unicodedata
 import urllib.error
 import urllib.request
@@ -112,7 +113,7 @@ HAN = re.compile(r"[\u3400-\u9fff]")
 CYRILLIC = re.compile(r"[\u0400-\u04ff]")
 # Le lingue d'arrivo sono tutte in alfabeto latino: queste lettere nella risposta sono un errore
 FOREIGN = re.compile("|".join(r.pattern for r in (KANA, HANGUL, HAN, CYRILLIC)))
-EXTENSION = re.compile(r"^\S+\.(png|jpe?g|webp|gif|ogg|opus|mp3|wav|webm|avi|mp4|mkv|txt|rpyc?|rpa|ttf|otf|exe|save)$", re.I)
+EXTENSION = re.compile(r"^\S+\.(png|jpe?g|webp|gif|ogg|opus|mp3|wav|webm|avi|mp4|mkv|txt|rpyc?|rpa|ttf|otf|exe)$", re.I)
 PRONOUN = re.compile(r"\b(he|she|him|her|his|hers|girl|boy|man|woman|lady|guy|sister|brother|miss|mrs?)\b|彼|娘|息子|姉|妹|兄|弟|様|君|ちゃん"
                      r"|\b(он|она|его|ему|ей|её|неё|девушк\w*|парень|парн\w*)\b", re.I)
 
@@ -346,6 +347,11 @@ def check_out(game, out):
 # Attiva la lingua nuova senza toccare gli script del gioco. Le funzioni ricevono tutto dagli argomenti: nelle
 # versioni vecchie di Ren'Py quelle definite in un blocco "hide" non ne vedono le variabili
 SETUP = '''# Creato da Ren'Py Translator: attiva la traduzione. Per toglierla cancella questa cartella.
+# Salvataggi e preferenze a parte: nell'originale la lingua nuova non esiste
+python early:
+    if config.save_directory:
+        config.save_directory += {saves!r}
+
 init 1600 python hide:
     _new, _source, _fonts = {new!r}, {source!r}, {fonts!r}
     _tl = renpy.game.script.translator
@@ -1069,7 +1075,7 @@ class Project:
         if fonts:
             self.log(T("Fonts without all the accented letters, replaced with Ren'Py's own: {names}.",
                        names=", ".join(f for f in fonts if "/" in f or f"fonts/{f}" not in fonts)))
-        mark.write_text(SETUP.format(new=self.code, source=self.folder, fonts=fonts), "utf-8-sig")
+        mark.write_text(SETUP.format(new=self.code, source=self.folder, fonts=fonts, saves="-" + self.code), "utf-8-sig")
         body = f"translate {self.code} strings:\n\n" + "".join(
             f"    old {rpy.quoted(a)}\n    new {rpy.quoted(b)}\n\n" for a, b in strings.items())
         texts = {name: "\n".join(blocks) for name, blocks in files.items()}
@@ -1106,14 +1112,17 @@ class Project:
         logs = [self.out / n for n in ("errors.txt", "traceback.txt")]
         for f in logs:
             f.unlink(missing_ok=True)
+        saves = tempfile.mkdtemp()             # mai nella cartella dei salvataggi dell'utente
         command = [str(exe)] if os.name == "nt" else ["sh", str(exe)]
         try:
-            res = subprocess.run([*command, str(self.out), "compile"], cwd=self.out, stdin=subprocess.DEVNULL, capture_output=True,
+            res = subprocess.run([*command, str(self.out), "compile", "--savedir", saves], cwd=self.out, stdin=subprocess.DEVNULL, capture_output=True,
                                  timeout=600, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
                                  env={**os.environ, "SDL_VIDEODRIVER": "dummy", "SDL_AUDIODRIVER": "dummy"})
         except (OSError, subprocess.TimeoutExpired) as e:
             self.log(T("Ren'Py could not check the translation: {e}", e=e))
             return []
+        finally:
+            shutil.rmtree(saves, ignore_errors=True)
         for f in logs:
             if f.exists():
                 text = [ln.strip() for ln in f.read_text("utf-8", "replace").lstrip("\ufeff").splitlines() if ln.strip()]

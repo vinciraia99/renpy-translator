@@ -67,7 +67,7 @@ Se la tua scheda video non basta, nel passo Lingua scegli "Su Google Colab" e ac
 - I testi composti dal gioco pezzo per pezzo, o salvati in variabili senza `_()`, restano nella lingua d'origine.
 - I giochi con script cifrati o archivi modificati non si possono leggere.
 - Se un gioco ha solo file `.rpy`, avvialo una volta: Ren'Py crea i `.rpyc` che servono al programma.
-- La copia tradotta usa gli stessi salvataggi del gioco originale, se il gioco li tiene nella cartella utente.
+- La copia tradotta ha salvataggi separati: le partite dell'originale non vi compaiono.
 - La traduzione è automatica: rileggi almeno le scene importanti.
 - Traduci solo giochi che possiedi e chiedi all'autore prima di distribuire una traduzione.
 
@@ -155,7 +155,7 @@ If your graphics card is not enough, choose "On Google Colab" in the Language st
 - Text the game builds piece by piece, or keeps in variables without `_()`, stays in the source language.
 - Games with encrypted scripts or altered archives cannot be read.
 - If a game only has `.rpy` files, launch it once: Ren'Py creates the `.rpyc` files the program needs.
-- The translated copy shares its saves with the original game, if the game keeps them in the user folder.
+- The translated copy has its own saves: games saved in the original do not show up there.
 - The translation is automatic: reread at least the important scenes.
 - Only translate games you own, and ask the author before distributing a translation.
 

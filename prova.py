@@ -199,7 +199,7 @@ def check_text():
     for bad in ("una <x0>parola qui", "una <x0>par[ola<x1>", "una <x0>слово<x1>", "una <x0>正常<x1>"):
         assert p._check(bad, part) is None, bad
     assert traduci.repause("Wha{w}t", "Cosa") == "Cos{w}a" and traduci.PAUSE.sub("", "Hi{w} yo{w=.5}u") == "Hi{w} you"
-    assert traduci.is_text("I...", "dialogo") and not traduci.is_text("H", "interfaccia") and not traduci.is_text("gui/a.png", "interfaccia")
+    assert traduci.is_text("I...", "dialogo") and traduci.is_text("Q.Save", "interfaccia") and not traduci.is_text("H", "interfaccia") and not traduci.is_text("gui/a.png", "interfaccia")
     assert traduci.guess(["Привет", "мир", "ok"]) == "Russo" and traduci.guess(["日本", "です", "学校"]) == "Giapponese"
     assert set(traduci.CODE.findall("{#file_time}%A, %d %B, 100% sure %(x)s")) == {"{#file_time}", "%A", "%d", "%B", "%(x)s"}
     # Ollama che interrompe il modello incantato: la frase si salta, la traduzione continua
@@ -251,6 +251,7 @@ def check_game(tmp, russian, client=None, model="x"):
     assert '    "Bob" "' in body and "\n    extend \"" in body
     setup = (root / "_traduzione.rpy").read_text("utf-8-sig")
     ast.parse("if 1:\n" + setup.split("hide:\n", 1)[1])
+    assert "config.save_directory += '-italian'" in setup
     assert f"'italian', {'english' if russian else None!r}" in setup
     assert (root / "images/logo.png").exists() == russian
     assert before == {q: q.read_bytes() for q in before}, "originale modificato"
